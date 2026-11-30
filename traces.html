@@ -285,6 +285,53 @@
       color: var(--text-light);
     }
 
+    /* Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.9);
+      z-index: 1000;
+      cursor: pointer;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .lightbox--active {
+      display: flex;
+    }
+
+    .lightbox__img {
+      max-width: 90%;
+      max-height: 90%;
+      object-fit: contain;
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.5);
+    }
+
+    .lightbox__close {
+      position: absolute;
+      top: 1.5rem;
+      right: 1.5rem;
+      color: white;
+      font-size: 2rem;
+      font-weight: 300;
+      cursor: pointer;
+      opacity: 0.8;
+      transition: opacity 0.2s;
+    }
+
+    .lightbox__close:hover {
+      opacity: 1;
+    }
+
+    /* Make entry images clickable */
+    .entry__image {
+      cursor: pointer;
+    }
+
     /* Responsive */
     @media (max-width: 900px) {
       body {
@@ -361,6 +408,21 @@
     <div class="grid">
 
       <!-- 2026 entries -->
+
+      <article class="entry" data-categories="plant">
+        <div class="entry__image">
+          <img loading="lazy" src="images/traces/untergrombach-coat-of-arms.svg" alt="Coat of arms with silver grapes, Untergrombach">
+        </div>
+        <div class="entry__details">
+          <h3 class="entry__location">Untergrombach, Germany</h3>
+          <p class="entry__place">Village coat of arms</p>
+          <p class="entry__description">Coat of arms of Untergrombach, Germany. Silver grapes and two leaves on blue — the Bishopric of Speyer's colors, marking wine since 1736.</p>
+          <span class="entry__date">Found 2026</span>
+          <div class="entry__tags">
+            <span class="entry__tag">plant & fruit</span>
+          </div>
+        </div>
+      </article>
 
       <article class="entry" data-categories="plant">
         <div class="entry__image">
@@ -1149,6 +1211,12 @@
     <footer class="footer">
       &copy; 2026 Sukaleyan
     </footer>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+      <span class="lightbox__close">&times;</span>
+      <img class="lightbox__img" id="lightboxImg" src="" alt="">
+    </div>
   </main>
 
   <script>
@@ -1157,6 +1225,7 @@
       const entries = document.querySelectorAll('.entry');
       const emptyMessage = document.getElementById('emptyMessage');
 
+      // Filter functionality
       filterButtons.forEach(button => {
         button.addEventListener('click', function() {
           const filter = this.dataset.filter;
@@ -1184,6 +1253,36 @@
             emptyMessage.style.display = 'none';
           }
         });
+      });
+
+      // Lightbox functionality
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = document.getElementById('lightboxImg');
+      const lightboxClose = document.querySelector('.lightbox__close');
+      const entryImages = document.querySelectorAll('.entry__image');
+
+      entryImages.forEach(imageContainer => {
+        imageContainer.addEventListener('click', function() {
+          const img = this.querySelector('img');
+          lightboxImg.src = img.src;
+          lightboxImg.alt = img.alt;
+          lightbox.classList.add('lightbox--active');
+          document.body.style.overflow = 'hidden';
+        });
+      });
+
+      // Close lightbox on click
+      lightbox.addEventListener('click', function() {
+        lightbox.classList.remove('lightbox--active');
+        document.body.style.overflow = '';
+      });
+
+      // Close on escape key
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && lightbox.classList.contains('lightbox--active')) {
+          lightbox.classList.remove('lightbox--active');
+          document.body.style.overflow = '';
+        }
       });
     });
   </script>

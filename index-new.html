@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Şule Nur Kaya — Art historian exploring wine's presence in art, architecture, and material culture.">
+  <meta name="author" content="Şule Nur Kaya">
+  <title>Sukaleyan | Şule Nur Kaya</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* Note: Argandir Grand is not on Google Fonts - you'll need to add it as a local font file */
+    @font-face {
+      font-family: 'Argandir Grand';
+      src: url('fonts/argandir-grand.woff2') format('woff2'),
+           url('fonts/argandir-grand.woff') format('woff');
+      font-weight: normal;
+      font-style: normal;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --burgundy: #722F37;
+      --olive: #5C6B35;
+      --navy: #2E3A59;
+      --ochre: #D4A853;
+      --terracotta: #C4785A;
+      --white: #FFFFFF;
+      --off-white: #F5F5F5;
+    }
+
+    body {
+      font-family: 'Mulish', sans-serif;
+      font-weight: 400;
+      line-height: 1.6;
+      color: var(--white);
+    }
+
+    /* Hero Section */
+    .hero {
+      background-color: var(--burgundy);
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding: 4rem;
+      gap: 2rem;
+    }
+
+    .hero__content {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      max-width: 600px;
+    }
+
+    .hero__name {
+      font-family: 'Argandir Grand', sans-serif;
+      font-size: 4rem;
+      font-weight: normal;
+      letter-spacing: 0.02em;
+      margin-bottom: 3rem;
+      text-transform: lowercase;
+    }
+
+    .hero__bio {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      font-weight: 300;
+    }
+
+    .hero__bio p {
+      margin-bottom: 1.5rem;
+    }
+
+    .hero__collage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .collage {
+      position: relative;
+      width: 100%;
+      max-width: 500px;
+      height: 500px;
+    }
+
+    .collage__item {
+      position: absolute;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    }
+
+    .collage__item--photo {
+      width: 280px;
+      right: 10%;
+      top: 15%;
+      z-index: 2;
+    }
+
+    .collage__item--photo img {
+      width: 100%;
+      filter: grayscale(100%);
+    }
+
+    .collage__item--accent1 {
+      width: 150px;
+      height: 200px;
+      background-color: var(--burgundy);
+      filter: brightness(0.8);
+      top: 0;
+      right: 0;
+      z-index: 1;
+    }
+
+    .collage__item--accent2 {
+      width: 120px;
+      height: 180px;
+      background-color: var(--olive);
+      top: 10%;
+      right: 5%;
+      z-index: 1;
+    }
+
+    .collage__item--book {
+      width: 180px;
+      left: 10%;
+      top: 20%;
+      z-index: 3;
+    }
+
+    .collage__item--book img {
+      width: 100%;
+    }
+
+    /* Work Section */
+    .work {
+      background-color: var(--olive);
+      padding: 6rem 4rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 50vh;
+    }
+
+    .work__buttons {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .work__button {
+      width: 160px;
+      height: 160px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      color: var(--white);
+      font-family: 'Mulish', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 500;
+      text-transform: lowercase;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .work__button:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    }
+
+    .work__button--runic {
+      background-color: var(--burgundy);
+    }
+
+    .work__button--stw {
+      background-color: var(--ochre);
+    }
+
+    .work__button--traces {
+      background-color: var(--navy);
+    }
+
+    .work__button--handwork {
+      background-color: var(--terracotta);
+    }
+
+    /* Contact/Footer */
+    .footer {
+      background-color: var(--olive);
+      padding: 2rem 4rem 4rem;
+      text-align: center;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .footer__links {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .footer__link {
+      color: var(--white);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 400;
+      opacity: 0.8;
+      transition: opacity 0.2s ease;
+    }
+
+    .footer__link:hover {
+      opacity: 1;
+    }
+
+    .footer__copy {
+      font-size: 0.8rem;
+      opacity: 0.5;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 3rem 2rem;
+        min-height: auto;
+      }
+
+      .hero__name {
+        font-size: 2.5rem;
+        margin-bottom: 2rem;
+      }
+
+      .hero__collage {
+        order: -1;
+        margin-bottom: 2rem;
+      }
+
+      .collage {
+        height: 300px;
+        max-width: 100%;
+      }
+
+      .work {
+        padding: 4rem 2rem;
+      }
+
+      .work__buttons {
+        gap: 1rem;
+      }
+
+      .work__button {
+        width: 140px;
+        height: 140px;
+      }
+
+      .footer {
+        padding: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero__content">
+      <h1 class="hero__name">sukaleyan</h1>
+      <div class="hero__bio">
+        <p>Art historian based in Germany, originally from Istanbul. Researching wine in visual and material culture — how it appears in architecture, public spaces, and art across time.</p>
+        <p>Founder of Runic Grapes, a platform for wine-inspired art and cultural research. Currently developing Spot the Wine, a discovery app for wine's cultural traces.</p>
+        <p>Maker of objects that grow from the same curiosity. Keeper of a small vineyard in Württemberg.</p>
+      </div>
+    </div>
+
+    <div class="hero__collage">
+      <div class="collage">
+        <!-- Color accent blocks -->
+        <div class="collage__item collage__item--accent1"></div>
+        <div class="collage__item collage__item--accent2"></div>
+        <!-- Photo -->
+        <div class="collage__item collage__item--photo">
+          <img src="images/me-wine-atlas.jpg" alt="Şule Nur Kaya">
+        </div>
+        <!-- Optional: wine book or other imagery -->
+        <!-- <div class="collage__item collage__item--book">
+          <img src="images/wine-book.jpg" alt="Wine Atlas">
+        </div> -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Work Section -->
+  <section class="work">
+    <div class="work__buttons">
+      <a href="https://runicgrapes.com" target="_blank" rel="noopener" class="work__button work__button--runic">runic grapes</a>
+      <a href="https://runicgrapes.com/spot-the-wine.html" target="_blank" rel="noopener" class="work__button work__button--stw">spot the wine</a>
+      <a href="traces.html" class="work__button work__button--traces">traces</a>
+      <a href="handwork.html" class="work__button work__button--handwork">handwork</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer__links">
+      <a href="mailto:hello@sukaleyan.com" class="footer__link">email</a>
+      <a href="https://linkedin.com/in/sukaleyan" target="_blank" rel="noopener" class="footer__link">linkedin</a>
+      <a href="https://instagram.com/sukaleyan" target="_blank" rel="noopener" class="footer__link">instagram</a>
+    </div>
+    <p class="footer__copy">© 2026 Şule Nur Kaya</p>
+  </footer>
+
+</body>
+</html>
